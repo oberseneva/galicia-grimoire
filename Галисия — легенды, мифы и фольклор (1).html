@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галисия — легенды, мифы и фольклор | Гримуар</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment-light: #f4ebd9;
+            --parchment-mid: #e6d5b8;
+            --parchment-dark: #cbb389;
+            --ink-primary: #2a1d15;
+            --ink-secondary: #4a3525;
+            --accent-gold: #b8860b;
+            --accent-crimson: #7a1c1c;
+            --leather-dark: #23140d;
+            --leather-mid: #3b2216;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lora', Georgia, serif;
+            background-color: #120c08;
+            background-image: 
+                radial-gradient(circle at 50% 35%, rgba(62, 41, 26, 0.7) 0%, rgba(15, 10, 7, 0.96) 100%),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 12px);
+            color: var(--ink-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+        }
+
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Текстура пергамента */
+        .parchment-sheet {
+            background-color: var(--parchment-light);
+            background-image: 
+                radial-gradient(ellipse at center, rgba(255, 250, 240, 0.55) 0%, rgba(214, 191, 152, 0.55) 85%, rgba(168, 138, 92, 0.75) 100%),
+                repeating-linear-gradient(0deg, rgba(90, 60, 30, 0.025) 0px, rgba(90, 60, 30, 0.025) 1px, transparent 1px, transparent 4px);
+            box-shadow: inset 0 0 40px rgba(101, 67, 33, 0.35);
+            position: relative;
+        }
+
+        /* Тень переплета посередине */
+        .spine-shadow-left {
+            box-shadow: inset -22px 0 32px -12px rgba(42, 24, 12, 0.48), inset 0 0 35px rgba(101, 67, 33, 0.28);
+        }
+
+        .spine-shadow-right {
+            box-shadow: inset 22px 0 32px -12px rgba(42, 24, 12, 0.48), inset 0 0 35px rgba(101, 67, 33, 0.28);
+        }
+
+        /* Кожаная обложка */
+        .leather-cover {
+            background: 
+                radial-gradient(circle at 30% 25%, rgba(92, 54, 34, 0.45), transparent 60%),
+                radial-gradient(circle at 75% 80%, rgba(25, 12, 7, 0.8), transparent 70%),
+                linear-gradient(135deg, #3a2013 0%, #24130a 50%, #190d07 100%);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.85),
+                inset 0 0 0 3px #5c3a21,
+                inset 0 0 0 8px #26140b,
+                inset 0 0 0 10px #9c7224,
+                inset 0 0 45px rgba(0, 0, 0, 0.9);
+            border-radius: 6px 18px 18px 6px;
+            position: relative;
+        }
+
+        /* Корешок закрытой книги */
+        .leather-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 18px;
+            width: 14px;
+            background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(255,215,140,0.12) 50%, rgba(0,0,0,0.65) 100%);
+            border-left: 1px solid rgba(212, 175, 55, 0.25);
+            border-right: 1px solid rgba(212, 175, 55, 0.25);
+            pointer-events: none;
+        }
+
+        /* Золотое тиснение */
+        .gold-emboss {
+            color: #e4be66;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.9), 0 -1px 1px rgba(255, 236, 179, 0.35);
+        }
+
+        /* Открытый фолиант (подложка обложки) */
+        .book-casing {
+            background: linear-gradient(180deg, #2d180e 0%, #1d0f08 100%);
+            padding: 12px;
+            border-radius: 14px;
+            box-shadow: 
+                0 28px 65px rgba(0, 0, 0, 0.9),
+                0 0 0 2px #5d3b20,
+                inset 0 0 18px rgba(0,0,0,0.85);
+            position: relative;
+        }
+
+        /* Эффект слоев страниц по краям */
+        .page-stack-left {
+            border-left: 6px solid #cbb389;
+            box-shadow: -3px 0 0 #b3986b, -6px 0 0 #997e54, -8px 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .page-stack-right {
+            border-right: 6px solid #cbb389;
+            box-shadow: 3px 0 0 #b3986b, 6px 0 0 #997e54, 8px 4px 12px rgba(0,0,0,0.4);
+        }
+
+        /* Анимация перелистывания */
+        @keyframes flipNext {
+            0% {
+                opacity: 0.35;
+                transform: perspective(1600px) rotateY(-14deg) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1600px) rotateY(0deg) scale(1);
+            }
+        }
+
+        @keyframes flipPrev {
+            0% {
+                opacity: 0.35;
+                transform: perspective(1600px) rotateY(14deg) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1600px) rotateY(0deg) scale(1);
+            }
+        }
+
+        .animate-flip-next {
+            animation: flipNext 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-flip-prev {
+            animation: flipPrev 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Стилизация скроллбара внутри страниц */
+        .parchment-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .parchment-scroll::-webkit-scrollbar-track {
+            background: rgba(139, 105, 65, 0.12);
+            border-radius: 4px;
+        }
+        .parchment-scroll::-webkit-scrollbar-thumb {
+            background: rgba(122, 73, 34, 0.45);
+            border-radius: 4px;
+        }
+        .parchment-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(122, 73, 34, 0.75);
+        }
+
+        /* Буквица (Drop Cap) */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3.1rem;
+            line-height: 0.85;
+            padding-top: 4px;
+            padding-right: 10px;
+            padding-left: 2px;
+            color: #7a1c1c;
+            font-weight: 700;
+            text-shadow: 1px 1px 0 rgba(184, 134, 11, 0.4);
+        }
+
+        /* Рамка иллюстрации */
+        .engraving-frame {
+            border: 2px solid #5c3d24;
+            box-shadow: 
+                inset 0 0 0 3px #e6d5b8,
+                inset 0 0 0 4px #8b5a2b,
+                0 6px 16px rgba(42, 24, 12, 0.25);
+            background: radial-gradient(circle, #f7efe0 0%, #dfc9a3 100%);
+            position: relative;
+        }
+
+        /* Закладки-ленты сверху */
+        .ribbon-tab {
+            transition: transform 0.2s ease, filter 0.2s ease;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+        }
+        .ribbon-tab:hover {
+            transform: translateY(4px);
+            filter: brightness(1.12);
+        }
+        .ribbon-tab.active {
+            transform: translateY(7px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Декоративный разделитель */
+        .celtic-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #7a4922;
+        }
+        .celtic-divider::before,
+        .celtic-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #7a4922, transparent);
+        }
+    </style>
+</head>
+<body class="p-2 sm:p-4 md:p-6 select-none sm:select-auto">
+
+    <!-- ==================== 1. ОБЛОЖКА ГРИМУАРА ==================== -->
+    <div id="coverView" onclick="openGrimoire()" class="w-full max-w-xl mx-auto my-auto transition-all duration-500 cursor-pointer relative z-20">
+        <div class="leather-cover p-7 sm:p-12 text-center flex flex-col items-center justify-between min-h-[560px] sm:min-h-[640px] border border-amber-900/60">
+            
+            <!-- Металлические уголки -->
+            <svg class="w-12 h-12 text-amber-500/70 absolute top-3 left-3 pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+                <path d="M4 4h36l-6 6H10v24l-6 6V4zm10 10h16l-4 4H18v8l-4 4V14z"/>
+            </svg>
+            <svg class="w-12 h-12 text-amber-500/70 absolute top-3 right-3 rotate-90 pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+                <path d="M4 4h36l-6 6H10v24l-6 6V4zm10 10h16l-4 4H18v8l-4 4V14z"/>
+            </svg>
+            <svg class="w-12 h-12 text-amber-500/70 absolute bottom-3 left-3 -rotate-90 pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+                <path d="M4 4h36l-6 6H10v24l-6 6V4zm10 10h16l-4 4H18v8l-4 4V14z"/>
+            </svg>
+            <svg class="w-12 h-12 text-amber-500/70 absolute bottom-3 right-3 rotate-180 pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+                <path d="M4 4h36l-6 6H10v24l-6 6V4zm10 10h16l-4 4H18v8l-4 4V14z"/>
+            </svg>
+
+            <!-- Верхний орнамент: трискелион -->
+            <div class="mt-2 pl-4">
+                <div class="text-xs uppercase tracking-[0.28em] text-amber-400/80 font-serif-title mb-3">
+                    Адвент-архив • Книга преданий
+                </div>
+                <svg class="w-20 h-20 mx-auto text-amber-400/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="50" cy="50" r="44" stroke-dasharray="4 3" opacity="0.6"/>
+                    <circle cx="50" cy="50" r="38"/>
+                    <!-- Кельтский трискелион -->
+                    <path d="M50 50 C50 32, 65 22, 72 34 C78 44, 65 52, 58 44" stroke-linecap="round"/>
+                    <path d="M50 50 C65 59, 66 77, 52 78 C41 78, 41 63, 51 60" stroke-linecap="round"/>
+                    <path d="M50 50 C34 59, 19 50, 26 38 C32 28, 45 35, 42 45" stroke-linecap="round"/>
+                    <circle cx="50" cy="50" r="3.5" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- Заголовок фолианта -->
+            <div class="my-6 pl-4">
+                <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-wider gold-emboss leading-tight">
+                    ГАЛИСИЯ
+                </h1>
+                <div class="w-40 h-[1px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent mx-auto my-3"></div>
+                <p class="font-serif-title text-xl sm:text-2xl italic text-amber-200/90 tracking-wide">
+                    Легенды, мифы и фольклор
+                </p>
+                <p class="text-xs sm:text-sm text-amber-300/65 mt-3 max-w-xs mx-auto leading-relaxed">
+                    Свод сказаний о духах туманных гор, ночных процессиях, ведьмах, оборотнях и древних королях края земли
+                </p>
+            </div>
+
+            <!-- Кнопка открытия -->
+            <div class="mb-3 pl-4 flex flex-col items-center gap-3 relative z-30">
+                <button type="button" id="openGrimoireBtn" onclick="event.stopPropagation(); openGrimoire();" class="group relative px-8 py-3.5 rounded-lg bg-gradient-to-b from-amber-700 via-amber-800 to-amber-950 text-amber-100 font-serif-title text-lg sm:text-xl font-semibold tracking-wider border border-amber-400/60 shadow-[0_6px_20px_rgba(0,0,0,0.8)] hover:from-amber-600 hover:to-amber-900 active:scale-95 transition-all cursor-pointer flex items-center gap-3">
+                    <span>Открыть гримуар</span>
+                    <svg class="w-5 h-5 text-amber-300 group-hover:translate-x-1 transition-transform pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </button>
+                <span class="text-[11px] text-amber-400/50 tracking-widest uppercase">V Разделов • XVIII Сказаний</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. ОТКРЫТЫЙ ГРИМУАР ==================== -->
+    <div id="bookView" class="hidden w-full max-w-6xl mx-auto flex-col items-center">
+        
+        <!-- Закреплённая (sticky) верхняя панель для мгновенного перелистывания с любого места -->
+        <div class="sticky top-0 z-30 w-full bg-[#190e08]/95 backdrop-blur-md border-b border-amber-800/50 px-3 py-2 mb-3 rounded-b-xl shadow-[0_8px_24px_rgba(0,0,0,0.85)] flex items-center justify-between gap-2">
+            <button id="topPrevBtn" class="px-3 py-1.5 rounded-lg bg-[#2f190e] hover:bg-[#462616] disabled:opacity-35 disabled:pointer-events-none border border-amber-700/50 text-amber-200 font-serif-title text-xs sm:text-sm flex items-center gap-1 transition cursor-pointer shrink-0">
+                <span>←</span>
+                <span>Пред.</span>
+            </button>
+
+            <div class="flex items-center gap-2 min-w-0">
+                <button id="topTocBtn" class="px-2.5 py-1.5 rounded-lg bg-[#3d2113] hover:bg-[#522d1a] border border-amber-600/50 text-amber-100 font-serif-title text-xs sm:text-sm flex items-center gap-1 transition cursor-pointer shrink-0">
+                    <span>📜</span>
+                    <span>Оглавление</span>
+                </button>
+                <span id="topPageIndicator" class="text-xs sm:text-sm font-serif-title text-amber-300/90 truncate px-2 py-1 rounded bg-black/40 border border-amber-800/40">
+                    Оглавление
+                </span>
+            </div>
+
+            <button id="topNextBtn" class="px-3 py-1.5 rounded-lg bg-[#2f190e] hover:bg-[#462616] disabled:opacity-35 disabled:pointer-events-none border border-amber-700/50 text-amber-200 font-serif-title text-xs sm:text-sm flex items-center gap-1 transition cursor-pointer shrink-0">
+                <span>След.</span>
+                <span>→</span>
+            </button>
+        </div>
+
+        <!-- Верхняя панель: закладки разделов и быстрые действия -->
+        <div class="w-full flex flex-wrap items-end justify-between px-3 sm:px-8 gap-2 z-10">
+            <!-- Кнопка закрыть / на обложку и оглавление -->
+            <div class="flex items-center gap-2 pb-1">
+                <button id="toCoverBtn" title="На обложку" class="px-3 py-1.5 rounded-t-lg bg-[#2d180e] text-amber-200/90 hover:text-amber-100 border border-b-0 border-amber-700/50 text-xs sm:text-sm font-serif-title flex items-center gap-1.5 cursor-pointer transition">
+                    <span>📕</span>
+                    <span class="hidden sm:inline">Обложка</span>
+                </button>
+                <button id="toTocBtn" title="Оглавление" class="px-3 py-1.5 rounded-t-lg bg-[#3d2113] text-amber-200 hover:text-white border border-b-0 border-amber-600/60 text-xs sm:text-sm font-serif-title flex items-center gap-1.5 cursor-pointer transition">
+                    <span>📜</span>
+                    <span>Оглавление</span>
+                </button>
+            </div>
+
+            <!-- Ленточные закладки 5 разделов -->
+            <div id="sectionRibbons" class="flex items-end gap-1 sm:gap-2 overflow-x-auto max-w-full pb-0.5">
+                <!-- Генерируются через JS -->
+            </div>
+        </div>
+
+        <!-- Корпус книги -->
+        <div class="book-casing w-full">
+            <!-- Контейнер разворота (2 страницы на десктопе, 1 колонка/блок на мобильных) -->
+            <div id="spreadContainer" class="grid grid-cols-1 lg:grid-cols-2 min-h-[640px] lg:h-[700px] rounded-lg overflow-hidden bg-[#cbb389]">
+                
+                <!-- ЛЕВАЯ СТРАНИЦА -->
+                <div id="leftPage" class="parchment-sheet spine-shadow-left page-stack-left p-5 sm:p-8 flex flex-col justify-between lg:overflow-y-auto parchment-scroll border-b lg:border-b-0 lg:border-r border-[#8c6d46]/40">
+                    <!-- Контент подставляется динамически -->
+                </div>
+
+                <!-- ПРАВАЯ СТРАНИЦА -->
+                <div id="rightPage" class="parchment-sheet spine-shadow-right page-stack-right p-5 sm:p-8 flex flex-col justify-between lg:overflow-y-auto parchment-scroll">
+                    <!-- Контент подставляется динамически -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Нижняя панель навигации -->
+        <div class="w-full max-w-4xl mt-4 px-2 flex flex-wrap items-center justify-between gap-3 text-amber-100">
+            <button id="prevBtn" class="px-4 py-2.5 rounded-lg bg-[#2b170d] hover:bg-[#3f2314] disabled:opacity-35 disabled:pointer-events-none border border-amber-700/50 text-amber-200 font-serif-title text-sm sm:text-base flex items-center gap-2 shadow-lg transition cursor-pointer">
+                <span>←</span>
+                <span>Предыдущая</span>
+            </button>
+
+            <div class="flex items-center gap-3 text-xs sm:text-sm text-amber-200/80 font-serif-title">
+                <span id="pageIndicator" class="px-3 py-1 rounded bg-black/40 border border-amber-800/40">Оглавление</span>
+                <span class="hidden md:inline text-amber-400/50">• Листайте стрелками ← →</span>
+            </div>
+
+            <button id="nextBtn" class="px-4 py-2.5 rounded-lg bg-[#2b170d] hover:bg-[#3f2314] disabled:opacity-35 disabled:pointer-events-none border border-amber-700/50 text-amber-200 font-serif-title text-sm sm:text-base flex items-center gap-2 shadow-lg transition cursor-pointer">
+                <span>Следующая</span>
+                <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ДАННЫЕ КНИГИ: 5 разделов и 18 персонажей с дословным текстом пользователя
+         */
+        const SECTIONS = [
+            { id: 'sec1', roman: 'I', short: 'I. Традиции', color: '#7a1c1c', title: 'Раздел I: Рождественские и календарные традиции' },
+            { id: 'sec2', roman: 'II', short: 'II. Духи', color: '#1e3a5f', title: 'Раздел II: Загадочные существа и духи' },
+            { id: 'sec3', roman: 'III', short: 'III. Вода и недра', color: '#1b4d3e', title: 'Раздел III: Заколдованные женщины и существа из другого мира' },
+            { id: 'sec4', roman: 'IV', short: 'IV. Чудовища', color: '#4a2545', title: 'Раздел IV: Оборотни, чудовища и пугающие персонажи' },
+            { id: 'sec5', roman: 'V', short: 'V. Легенды', color: '#7c4d12', title: 'Раздел V: Легендарные люди и истории' }
+        ];
+
+        const CHARACTERS = [
+            // РАЗДЕЛ I
+            {
+                id: 'apalpador',
+                sectionIndex: 0,
+                numInSection: '1',
+                galician: 'O Apalpador',
+                russian: 'Апальпадор',
+                paragraphs: [
+                    'Рождественский персонаж из горных районов Галисии, угольщик с большой бородой, традиционно описываемой как рыжая или красноватая.',
+                    'В рождественскую ночь он спускается с гор и приходит к детям. Он осторожно ощупывает их животики, чтобы проверить, хорошо ли они ели и не голодают ли. После этого оставляет им каштаны и небольшие подарки, желая сытого и благополучного года.',
+                    'Важно: его образ известен прежде всего по преданиям из горных районов провинции Луго. В последние десятилетия традиция получила широкое распространение в Галисии.'
+                ],
+                artPrompt: 'Vintage medieval woodcut and watercolor book illustration on parchment of O Apalpador, a kind giant Galician charcoal burner with a big reddish-orange beard, woolen hat, rustic coat, holding a sack of roasted chestnuts in a snowy mountain village at night, warm lantern glow, Celtic border motifs, no text'
+            },
+            {
+                id: 'pandigueiro',
+                sectionIndex: 0,
+                numInSection: '2',
+                galician: 'O Pandigueiro',
+                russian: 'Пандигейро',
+                paragraphs: [
+                    'Родственный рождественский персонаж, которого связывают с горными районами Тривеса и восточной Галисии. Как и Апальпадор, он проверяет, хорошо ли дети питались, и желает им достатка.',
+                    'Его образ также связан с каштанами и благополучием в наступающем году. В источниках эти два персонажа иногда сближают, но не стоит автоматически считать их одним и тем же существом.'
+                ],
+                artPrompt: 'Vintage storybook engraving and watercolor on parchment of O Pandigueiro, a bearded winter mountain shepherd from eastern Galicia Trives mountains, carrying chestnuts and rustic wooden staff under starry winter sky, antique folkloric style, no text'
+            },
+
+            // РАЗДЕЛ II
+            {
+                id: 'santa-compana',
+                sectionIndex: 1,
+                numInSection: '1',
+                galician: 'A Santa Compaña',
+                russian: 'Святая процессия',
+                paragraphs: [
+                    'Одна из самых известных галисийских легенд. По ночным дорогам деревень движется процессия душ умерших. Впереди шествия идёт живой человек с крестом и сосудом со святой водой, а за ним следуют души с погребальными свечами.',
+                    'Человек, возглавляющий процессию, обречён исполнять эту роль, пока не найдёт другого, кому сможет передать крест. Встреча с процессией считается предвестием смерти или несчастья. В некоторых преданиях от неё можно укрыться, начертив на земле круг и встав внутрь.'
+                ],
+                artPrompt: 'Gothic vintage book engraving and muted watercolor on parchment of A Santa Compaña, ghostly hooded souls walking along a misty Galician stone forest path at night carrying glowing funeral candles, led by a pale figure holding a Celtic cross and holy water cauldron, eerie moonlight, no text'
+            },
+            {
+                id: 'meigas',
+                sectionIndex: 1,
+                numInSection: '2',
+                galician: 'As Meigas',
+                russian: 'Мейги, галисийские ведьмы',
+                paragraphs: [
+                    'В галисийском фольклоре мейги — женщины, обладающие магическими способностями. Они могут лечить, предсказывать будущее, снимать сглаз, но могут и наводить порчу.',
+                    'Их боялись, подозревали в колдовстве и обвиняли в болезнях людей и скота, неурожаях и других бедах. С ними связаны рассказы о тайных собраниях, заклинаниях и магических обрядах.',
+                    'Знаменитая поговорка: Eu non creo nas meigas, mais habelas, hainas — «Я не верю в ведьм, но они существуют».'
+                ],
+                artPrompt: 'Antique grimoire etching and watercolor illustration of As Meigas, mysterious Galician witches in dark shawls brewing herbs in a steaming cauldron near a stone cross cruceiro under a full moon, crows and medicinal plants, no text'
+            },
+            {
+                id: 'trasno',
+                sectionIndex: 1,
+                numInSection: '3',
+                galician: 'O Trasno',
+                russian: 'Трасно',
+                paragraphs: [
+                    'Маленький проказливый дух, который любит селиться в домах. Он может прятать вещи, переставлять предметы, путать пряжу, шуметь на чердаке и мешать людям спать.',
+                    'В некоторых рассказах от него пытаются избавиться, рассыпая по полу зёрна: трасно начинает их считать, но не умеет считать бесконечность и так и остаётся занят своим делом.'
+                ],
+                artPrompt: 'Whimsical vintage folklore book illustration on parchment of O Trasno, a tiny mischievous Galician house goblin with pointed ears and red cap sitting on a rustic wooden floor intently counting spilled grains and tangled yarn by candlelight, no text'
+            },
+            {
+                id: 'tardo',
+                sectionIndex: 1,
+                numInSection: '4',
+                galician: 'O Tardo',
+                russian: 'Тардо',
+                paragraphs: [
+                    'Небольшое зловредное существо, которое приходит к спящим людям ночью. Его описывают как уродливого человечка с зелёной кожей, большими глазами и острыми зубами.',
+                    'Он садится человеку на грудь, давит на него и вызывает тяжёлые кошмары, ощущение удушья и невозможность пошевелиться. Этот образ связан с народными объяснениями ночных кошмаров и сонного паралича.'
+                ],
+                artPrompt: 'Dark antique woodcut and watercolor illustration of O Tardo, a small eerie green-skinned imp with large glowing eyes and sharp teeth crouching on the chest of a sleeping traveler in a shadowy medieval bedroom, nightmare mist, no text'
+            },
+            {
+                id: 'nubeiro',
+                sectionIndex: 1,
+                numInSection: '5',
+                galician: 'O Nubeiro',
+                russian: 'Нубейро',
+                paragraphs: [
+                    'Загадочный повелитель облаков и гроз. По поверьям, он способен управлять тучами, вызывать молнии, гром и град.',
+                    'Его представляли как огромного или необычного человека, который путешествует по небу и насылает бури на поля и деревни. Люди пытались защититься от него молитвами, колокольным звоном и специальными обрядами.'
+                ],
+                artPrompt: 'Dramatic vintage engraving and watercolor illustration of O Nubeiro, a giant dark-cloaked storm spirit riding thick swirling thunderclouds over a Galician stone village and church bell tower, casting lightning bolts and hail, no text'
+            },
+
+            // РАЗДЕЛ III
+            {
+                id: 'mouras',
+                sectionIndex: 2,
+                numInSection: '1',
+                galician: 'As Mouras',
+                russian: 'Муры',
+                paragraphs: [
+                    'Загадочные женщины из подземного мира, связанные с древними крепостями-кастро, мегалитами, пещерами и спрятанными сокровищами.',
+                    'Часто их изображают прекрасными девушками с длинными золотистыми волосами, которые расчёсываются золотым гребнем у источников или на камнях. Они могут предложить человеку сокровище, но для этого необходимо выполнить условие или пройти испытание.',
+                    'В одной из легенд из Комбарро мужчина встречает муру, которая просит принести ей хлеб. В благодарность она отдаёт ему мешок с золотом, но предупреждает не заглядывать внутрь по дороге домой. Мешок оказывается дырявым, и почти всё золото теряется.'
+                ],
+                artPrompt: 'Enchanting vintage book watercolor and etching of As Mouras, ethereal subterranean maiden with long flowing golden hair combing it with a golden comb beside an ancient moss-covered Celtic dolmen stone and spring, glittering gold coins, no text'
+            },
+            {
+                id: 'xacias',
+                sectionIndex: 2,
+                numInSection: '2',
+                galician: 'As Xacias',
+                russian: 'Шасии',
+                paragraphs: [
+                    'Загадочные женщины-рыбы, обитающие в реках, озёрах и водоёмах. Их считают родственницами русалок.',
+                    'В некоторых преданиях шасии могут вступать в отношения с людьми, выходить замуж за мужчин и даже рожать детей. Однако их водное происхождение не исчезает: дети могут унаследовать необычные черты матери и стремиться вернуться в воду.'
+                ],
+                artPrompt: 'Vintage mythical engraving and watercolor on parchment of As Xacias, a graceful river mermaid woman with shimmering fish tail emerging from clear green Galician forest river waters surrounded by ferns and smooth stones, no text'
+            },
+            {
+                id: 'maruxaina',
+                sectionIndex: 2,
+                numInSection: '3',
+                galician: 'A Maruxaina',
+                russian: 'Марушайна',
+                paragraphs: [
+                    'Морская героиня преданий Сан-Сибрао в провинции Луго. По одной версии, она — русалка, которая своим пением заманивает моряков к опасным скалам Ос-Фаральонс. По другой — добрая старуха, которая предупреждает рыбаков о надвигающихся штормах.',
+                    'Каждый август жители устраивают театрализованный праздник: Марушайну ловят, привозят на берег и судят за её поступки. В конце её неизменно оправдывают.'
+                ],
+                artPrompt: 'Vintage maritime book engraving and watercolor of A Maruxaina perched on jagged Atlantic sea rocks Os Farallons in Galicia, wind-swept hair, half sea siren half wise sea woman warning a wooden fishing boat in stormy waves, no text'
+            },
+            {
+                id: 'lavandeiras',
+                sectionIndex: 2,
+                numInSection: '4',
+                galician: 'As Lavandeiras',
+                russian: 'Лавандейрас, ночные прачки',
+                paragraphs: [
+                    'Загадочные женщины, которых можно встретить у рек и ручьёв ночью. Они стирают бельё в воде, часто при свете луны.',
+                    'Встреча с ними опасна: путник может заметить, что на ткани есть пятна крови. Если незнакомец помогает им отжимать бельё, он должен делать это правильно, иначе его ждёт несчастье. В некоторых версиях они связаны с душами умерших женщин.'
+                ],
+                artPrompt: 'Haunting vintage woodcut and watercolor on parchment of As Lavandeiras, pale spectral women in antique Galician peasant dresses kneeling by a moonlit forest stream wringing out white linen cloths with faint crimson stains, mist over water, no text'
+            },
+
+            // РАЗДЕЛ IV
+            {
+                id: 'lobishome',
+                sectionIndex: 3,
+                numInSection: '1',
+                galician: 'O Lobishome',
+                russian: 'Лобишоме, галисийский оборотень',
+                paragraphs: [
+                    'Человек, способный превращаться в волка. В народных рассказах такая участь могла быть связана с проклятием, нарушением запрета или семейным наследием.',
+                    'Одним из самых известных исторических сюжетов считается история Мануэля Бланко Ромасанты, жившего в XIX веке. Его обвиняли в убийствах, а сам он рассказывал, что превращается в волка. Так появился знаменитый образ галисийского оборотня.'
+                ],
+                artPrompt: '19th-century gothic engraving and watercolor illustration of O Lobishome, the Galician werewolf transforming in a misty oak and chestnut forest under a pale moon, tattered 19th-century cloak, fierce wolf silhouette, no text'
+            },
+            {
+                id: 'urco',
+                sectionIndex: 3,
+                numInSection: '2',
+                galician: 'O Urco',
+                russian: 'Урко',
+                paragraphs: [
+                    'Страшное существо из галисийских преданий, особенно связанных с Понтеведрой. Его описывают как огромную чёрную собаку с рогами, иногда с цепями на шее.',
+                    'Он появляется из моря или из тумана, сопровождаемый жуткими звуками. Встреча с Урко считается предвестием смерти. Его образ связан с миром мёртвых и ночными призраками.'
+                ],
+                artPrompt: 'Dark medieval bestiary woodcut and watercolor of O Urco, a monstrous giant black hound with curved horns and heavy iron chains around its neck emerging from dark sea fog onto a stone harbor in Pontevedra, glowing eyes, no text'
+            },
+            {
+                id: 'coca',
+                sectionIndex: 3,
+                numInSection: '3',
+                galician: 'A Coca',
+                russian: 'Кока, дракон из Редонделы',
+                paragraphs: [
+                    'Огромное драконоподобное чудовище, которое, согласно местной легенде, похищало молодых девушек из Редонделы.',
+                    'Однажды жители решили дать ему отпор. Юноши сражались с чудовищем и победили его. В память об этой истории в Редонделе до сих пор проходит праздник Festa da Coca, во время которого по улицам проносят фигуру дракона, а девушки исполняют традиционный танец Espadas.'
+                ],
+                artPrompt: 'Medieval illuminated manuscript style engraving and watercolor of A Coca, a winged green-scaled dragon of Redondela confronted by brave young Galician townsfolk with swords near the coastal bay, no text'
+            },
+            {
+                id: 'vakner',
+                sectionIndex: 3,
+                numInSection: '4',
+                galician: 'O Vákner',
+                russian: 'Вакнер',
+                paragraphs: [
+                    'Загадочное чудовище, упоминаемое в рассказе чешского паломника Леона де Розмиталя, путешествовавшего по Галисии в XV веке.',
+                    'Он описывал встречу с опасным существом в лесистой местности на пути к Финистерре. Его рассказ породил множество догадок о природе Вакнера: его представляли то диким зверем, то демоническим существом. Точный облик чудовища до сих пор остаётся загадкой.'
+                ],
+                artPrompt: '15th-century travelogue woodcut and watercolor illustration of O Vakner, a shadowy mysterious horned beast lurking in dense ancient woods along the pilgrim road to Finisterre, medieval pilgrims watching in awe, no text'
+            },
+
+            // РАЗДЕЛ V
+            {
+                id: 'pepa-a-loba',
+                sectionIndex: 4,
+                numInSection: '1',
+                galician: 'Pepa a Loba',
+                russian: 'Пепа-Волчица',
+                paragraphs: [
+                    'Легендарная разбойница, которую предания представляют как женщину, грабившую богатых и помогавшую бедным. Существует множество историй о её приключениях, побегах и столкновениях с властями.',
+                    'Её образ занимает особое место в галисийской народной культуре: это не сверхъестественное существо, а героиня фольклора, вокруг которой переплелись реальные события и вымысел.'
+                ],
+                artPrompt: '19th-century vintage book engraving and watercolor portrait of Pepa a Loba, a fierce legendary Galician bandit woman in a wide-brimmed hat and wool cape standing on a rocky mountain pass accompanied by a loyal wolf, no text'
+            },
+            {
+                id: 'raina-lupa',
+                sectionIndex: 4,
+                numInSection: '2',
+                galician: 'A Raíña Lupa',
+                russian: 'Королева Лупа',
+                paragraphs: [
+                    'Легендарная правительница, связанная с историей перенесения останков апостола Иакова в Галисию.',
+                    'По преданию, ученики апостола прибыли в Галисию с его телом и попросили у королевы Лупы разрешения похоронить его. Она отправила их за помощью к правителю, надеясь избавиться от незваных гостей. Но после ряда чудесных событий сама Лупа приняла христианство и помогла устроить погребение.'
+                ],
+                artPrompt: 'Medieval chronicle illumination and watercolor of A Raina Lupa, a regal ancient Galician queen wearing a golden crown and rich crimson cloak standing before her stone fortress Castro Lupario as oxen pull a sacred stone cart, no text'
+            },
+            {
+                id: 'rei-cintolo',
+                sectionIndex: 4,
+                numInSection: '3',
+                galician: 'O Rei Cintolo e a princesa Xila',
+                russian: 'Король Синтоло и принцесса Сила',
+                paragraphs: [
+                    'Легенда связана с пещерой Кова-ду-Рей-Синтоло — одной из самых известных пещер Галисии.',
+                    'Согласно преданию, здесь находилось богатое королевство короля Синтоло. Его дочь Сила была предметом спора между двумя претендентами. Один из них, не желая проигрывать, прибегнул к колдовству и погрузил королевство под землю. С тех пор оно скрыто в недрах горы, а принцесса остаётся пленницей заклятия.'
+                ],
+                artPrompt: 'Romantic vintage fairytale engraving and watercolor of O Rei Cintolo e a princesa Xila inside a majestic underground cavern of stalactites and crystals, an enchanted sunken palace and princess in medieval gown, warm torchlight, no text'
+            }
+        ];
+
+        /**
+         * АВТОРСКИЕ ГРАВЮРЫ SVG ДЛЯ КАЖДОГО ИЗ 18 ПЕРСОНАЖЕЙ
+         * Мгновенно отображаются в стиле старинной книжной гравюры на пергаменте,
+         * плюс пользователь может при желании обновить иллюстрацию через AI.
+         */
+        const SVG_ARTWORKS = {
+            'apalpador': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <defs>
+                        <radialGradient id="g-ap" cx="50%" cy="45%" r="55%">
+                            <stop offset="0%" stop-color="#f9e5b8"/>
+                            <stop offset="100%" stop-color="#cfa972"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="320" height="230" fill="url(#g-ap)"/>
+                    <!-- Горы и снег -->
+                    <path d="M0 165 L65 85 L135 155 L215 70 L320 160 L320 230 L0 230 Z" fill="#8b6b4a" opacity="0.35"/>
+                    <path d="M65 85 L85 110 L70 115 L55 105 Z M215 70 L240 102 L218 108 L198 95 Z" fill="#fffaf0" opacity="0.8"/>
+                    <!-- Звезды -->
+                    <g fill="#7a4922" opacity="0.7">
+                        <circle cx="40" cy="35" r="2"/><circle cx="120" cy="28" r="2.5"/><circle cx="275" cy="40" r="2"/><circle cx="170" cy="45" r="1.5"/>
+                    </g>
+                    <!-- Фигура Апальпадора -->
+                    <g stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Плащ -->
+                        <path d="M115 215 C115 150, 130 120, 160 120 C190 120, 205 150, 205 215 Z" fill="#5c3a21"/>
+                        <!-- Мешок с каштанами -->
+                        <path d="M192 162 C218 158, 232 182, 222 212 L185 212 Z" fill="#a67c52"/>
+                        <path d="M194 162 L205 150 L212 163" fill="#a67c52"/>
+                        <!-- Рыжая борода -->
+                        <path d="M138 92 C132 128, 145 152, 160 155 C175 152, 188 128, 182 92 Z" fill="#b84a1e"/>
+                        <!-- Лицо и глаза -->
+                        <circle cx="160" cy="84" r="17" fill="#eec79e"/>
+                        <circle cx="154" cy="81" r="1.5" fill="#2a1d15"/><circle cx="166" cy="81" r="1.5" fill="#2a1d15"/>
+                        <path d="M148 92 Q160 98 172 92" fill="none" stroke="#8a3312" stroke-width="2.5"/>
+                        <!-- Шляпа -->
+                        <ellipse cx="160" cy="69" rx="30" ry="6" fill="#3b2618"/>
+                        <path d="M142 69 L147 46 L173 46 L178 69 Z" fill="#4a3120"/>
+                        <!-- Посох -->
+                        <line x1="108" y1="68" x2="108" y2="218" stroke="#3b2216" stroke-width="4"/>
+                        <!-- Каштаны внизу -->
+                        <circle cx="236" cy="208" r="6" fill="#6e2c14"/><circle cx="249" cy="211" r="5" fill="#6e2c14"/><circle cx="228" cy="215" r="5" fill="#6e2c14"/>
+                    </g>
+                </svg>`,
+
+            'pandigueiro': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#ead8b5"/>
+                    <!-- Зимнее небо и луна -->
+                    <circle cx="255" cy="52" r="22" fill="#f7e7be" stroke="#7a4922" stroke-width="1.5"/>
+                    <path d="M0 155 Q95 95 180 150 T320 135 L320 230 L0 230 Z" fill="#9c7e54" opacity="0.4"/>
+                    <!-- Сосны -->
+                    <path d="M45 165 L60 115 L75 165 Z M38 180 L60 132 L82 180 Z" fill="#2d4230" stroke="#1f2e21" stroke-width="1.5"/>
+                    <path d="M250 160 L265 110 L280 160 Z M243 175 L265 128 L287 175 Z" fill="#2d4230" stroke="#1f2e21" stroke-width="1.5"/>
+                    <!-- Пандигейро -->
+                    <g stroke="#2a1d15" stroke-width="2" stroke-linejoin="round">
+                        <path d="M122 218 L132 125 L188 125 L198 218 Z" fill="#4a3525"/>
+                        <path d="M132 125 L160 145 L188 125" fill="#7a5638"/>
+                        <!-- Борода и капюшон -->
+                        <path d="M140 88 C136 122, 148 142, 160 144 C172 142, 184 122, 180 88 Z" fill="#7d4e2d"/>
+                        <circle cx="160" cy="82" r="16" fill="#edd0ad"/>
+                        <path d="M138 82 C138 56, 182 56, 182 82 L176 66 L144 66 Z" fill="#6b2418"/>
+                        <circle cx="155" cy="80" r="1.5" fill="#2a1d15"/><circle cx="165" cy="80" r="1.5" fill="#2a1d15"/>
+                        <!-- Корзина с дарами -->
+                        <path d="M136 168 L184 168 L178 196 L142 196 Z" fill="#b8864b"/>
+                        <circle cx="150" cy="164" r="5" fill="#7a2e16"/><circle cx="160" cy="162" r="5.5" fill="#7a2e16"/><circle cx="170" cy="164" r="5" fill="#7a2e16"/>
+                    </g>
+                </svg>`,
+
+            'santa-compana': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#231c18"/>
+                    <!-- Луна в тумане -->
+                    <circle cx="245" cy="52" r="26" fill="#e8dcc4" opacity="0.85"/>
+                    <path d="M0 175 Q160 155 320 180 L320 230 L0 230 Z" fill="#3a2e25"/>
+                    <!-- Защитный круг на земле -->
+                    <ellipse cx="255" cy="198" rx="34" ry="11" fill="none" stroke="#e4be66" stroke-width="2" stroke-dasharray="5 3"/>
+                    <!-- Ведущий с крестом -->
+                    <g stroke="#d9c7a8" stroke-width="1.5">
+                        <path d="M62 195 L72 115 L92 115 L100 195 Z" fill="#4f4339"/>
+                        <circle cx="82" cy="103" r="10" fill="#d9c7a8"/>
+                        <!-- Крест -->
+                        <line x1="50" y1="68" x2="50" y2="188" stroke="#e4be66" stroke-width="3"/>
+                        <line x1="38" y1="84" x2="62" y2="84" stroke="#e4be66" stroke-width="3"/>
+                    </g>
+                    <!-- Тени душ со свечами -->
+                    <g opacity="0.85">
+                        <path d="M120 190 C122 130, 142 130, 144 190 Z" fill="#6e6257" stroke="#c9b89c"/>
+                        <line x1="125" y1="145" x2="125" y2="162" stroke="#fff" stroke-width="2.5"/>
+                        <circle cx="125" cy="141" r="4" fill="#ffcf56"/>
+
+                        <path d="M158 186 C160 132, 178 132, 180 186 Z" fill="#5c5147" stroke="#b5a488"/>
+                        <line x1="163" y1="146" x2="163" y2="162" stroke="#fff" stroke-width="2.5"/>
+                        <circle cx="163" cy="142" r="3.5" fill="#ffcf56"/>
+
+                        <path d="M192 182 C194 136, 210 136, 212 182 Z" fill="#4a4038" stroke="#9c8c73"/>
+                        <line x1="196" y1="148" x2="196" y2="162" stroke="#fff" stroke-width="2"/>
+                        <circle cx="196" cy="144" r="3" fill="#ffcf56"/>
+                    </g>
+                </svg>`,
+
+            'meigas': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#e5d1ae"/>
+                    <circle cx="72" cy="54" r="24" fill="#f7ebd2" stroke="#7a4922" stroke-width="1.5"/>
+                    <!-- Каменный крест Крусейро на фоне -->
+                    <g fill="#7a6a58" stroke="#2a1d15" stroke-width="1.5">
+                        <rect x="246" y="75" width="8" height="115"/>
+                        <rect x="232" y="92" width="36" height="8"/>
+                        <rect x="234" y="186" width="32" height="12"/>
+                    </g>
+                    <!-- Котел -->
+                    <path d="M128 165 C124 198, 196 198, 192 165 Z" fill="#2a2421" stroke="#14100e" stroke-width="2"/>
+                    <ellipse cx="160" cy="165" rx="32" ry="6" fill="#4a7c44" stroke="#14100e" stroke-width="1.5"/>
+                    <!-- Пар и искры -->
+                    <path d="M150 158 Q142 135 156 118 T152 85" fill="none" stroke="#5b8c52" stroke-width="2.5" opacity="0.7"/>
+                    <path d="M168 158 Q178 132 164 112 T170 80" fill="none" stroke="#5b8c52" stroke-width="2" opacity="0.7"/>
+                    <!-- Мейга -->
+                    <g stroke="#2a1d15" stroke-width="2">
+                        <path d="M84 205 L98 118 L124 118 L134 205 Z" fill="#3a2333"/>
+                        <circle cx="110" cy="102" r="13" fill="#edd0ad"/>
+                        <path d="M90 106 L110 68 L130 106 Z" fill="#261722"/>
+                        <line x1="122" y1="142" x2="155" y2="165" stroke="#4a2e16" stroke-width="3"/>
+                    </g>
+                </svg>`,
+
+            'trasno': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#eddcb9"/>
+                    <!-- Половицы дома -->
+                    <line x1="0" y1="185" x2="320" y2="185" stroke="#8c6842" stroke-width="2"/>
+                    <line x1="0" y1="206" x2="320" y2="206" stroke="#8c6842" stroke-width="1.5"/>
+                    <!-- Клубок пряжи -->
+                    <circle cx="72" cy="172" r="18" fill="#8f2d2d" stroke="#2a1d15" stroke-width="2"/>
+                    <path d="M58 166 Q72 180 86 165 M62 178 Q75 162 84 178 M88 178 Q125 198 165 190" fill="none" stroke="#8f2d2d" stroke-width="2"/>
+                    <!-- Трасно (маленький домовой дух) -->
+                    <g stroke="#2a1d15" stroke-width="2" stroke-linejoin="round">
+                        <!-- Острые уши -->
+                        <polygon points="145,112 128,104 144,122" fill="#d9a87c"/>
+                        <polygon points="185,112 202,104 186,122" fill="#d9a87c"/>
+                        <!-- Голова и колпак -->
+                        <circle cx="165" cy="118" r="20" fill="#e5b88c"/>
+                        <path d="M145 110 C148 80, 178 72, 194 94 C180 96, 175 106, 185 110 Z" fill="#9e2a2b"/>
+                        <!-- Глаза и хитрая улыбка -->
+                        <circle cx="158" cy="116" r="2.5" fill="#2a1d15"/><circle cx="172" cy="116" r="2.5" fill="#2a1d15"/>
+                        <path d="M156 126 Q165 133 174 126" fill="none"/>
+                        <!-- Туловище -->
+                        <path d="M148 138 L182 138 L188 182 L142 182 Z" fill="#4a5d3a"/>
+                    </g>
+                    <!-- Рассыпанные зерна -->
+                    <g fill="#c98e26" stroke="#5c3d10" stroke-width="1">
+                        <ellipse cx="218" cy="192" rx="4" ry="2.5"/><ellipse cx="232" cy="196" rx="4" ry="2.5"/>
+                        <ellipse cx="246" cy="190" rx="4" ry="2.5"/><ellipse cx="226" cy="204" rx="4" ry="2.5"/>
+                        <ellipse cx="255" cy="201" rx="4" ry="2.5"/><ellipse cx="268" cy="194" rx="4" ry="2.5"/>
+                    </g>
+                </svg>`,
+
+            'tardo': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#2a2226"/>
+                    <!-- Окно с лунным светом -->
+                    <rect x="28" y="25" width="68" height="86" rx="4" fill="#3f4a5c" stroke="#181214" stroke-width="3"/>
+                    <line x1="62" y1="25" x2="62" y2="111" stroke="#181214" stroke-width="3"/>
+                    <line x1="28" y1="68" x2="96" y2="68" stroke="#181214" stroke-width="3"/>
+                    <!-- Кровать и спящий -->
+                    <path d="M35 178 L295 178 L295 215 L35 215 Z" fill="#593622" stroke="#181214" stroke-width="2"/>
+                    <path d="M55 178 C85 152, 235 150, 275 178 Z" fill="#8f7c68" stroke="#2a1d15" stroke-width="2"/>
+                    <circle cx="256" cy="158" r="15" fill="#d9bca0" stroke="#2a1d15" stroke-width="2"/>
+                    <!-- Зеленый Тардо на груди -->
+                    <g stroke="#141f14" stroke-width="2">
+                        <ellipse cx="164" cy="136" rx="22" ry="26" fill="#437039"/>
+                        <circle cx="164" cy="104" r="19" fill="#4f8243"/>
+                        <!-- Большие глаза и зубы -->
+                        <circle cx="156" cy="100" r="5.5" fill="#f7e26b"/><circle cx="156" cy="100" r="2" fill="#000"/>
+                        <circle cx="172" cy="100" r="5.5" fill="#f7e26b"/><circle cx="172" cy="100" r="2" fill="#000"/>
+                        <path d="M153 113 Q164 120 175 113" fill="#240b0b"/>
+                        <polygon points="157,114 160,119 162,114" fill="#fff"/>
+                        <polygon points="166,114 169,119 171,114" fill="#fff"/>
+                    </g>
+                </svg>`,
+
+            'nubeiro': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#cfd6dc"/>
+                    <!-- Грозовые тучи -->
+                    <path d="M25 85 C10 60, 45 32, 78 44 C96 20, 145 20, 165 44 C195 25, 245 30, 262 56 C295 58, 305 92, 275 106 L42 106 C18 106, 12 92, 25 85 Z" fill="#47525e" stroke="#252c33" stroke-width="2"/>
+                    <!-- Молнии -->
+                    <polyline points="95,105 82,138 100,138 84,178" fill="none" stroke="#f5c742" stroke-width="3.5" stroke-linejoin="round"/>
+                    <polyline points="228,105 242,135 224,135 238,175" fill="none" stroke="#f5c742" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Великан Нубейро в облаках -->
+                    <g stroke="#1c2229" stroke-width="2">
+                        <path d="M132 102 C134 66, 186 66, 188 102 Z" fill="#2c3540"/>
+                        <circle cx="160" cy="56" r="15" fill="#b8a898"/>
+                        <path d="M144 48 L160 28 L176 48 Z" fill="#222930"/>
+                        <path d="M135 82 L105 66 M185 82 L215 66" stroke="#2c3540" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <!-- Деревня и колокольня внизу -->
+                    <path d="M0 198 L320 198 L320 230 L0 230 Z" fill="#5c6949"/>
+                    <rect x="148" y="154" width="24" height="44" fill="#9c8b78" stroke="#2a1d15" stroke-width="1.5"/>
+                    <polygon points="145,154 160,134 175,154" fill="#7a3524" stroke="#2a1d15" stroke-width="1.5"/>
+                </svg>`,
+
+            'mouras': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#efe0c2"/>
+                    <!-- Мегалит / дольмен -->
+                    <g fill="#8c8275" stroke="#2a1d15" stroke-width="2">
+                        <rect x="42" y="96" width="22" height="92" rx="3"/>
+                        <rect x="108" y="96" width="22" height="92" rx="3"/>
+                        <path d="M26 84 C65 68, 118 70, 148 88 L142 102 L30 100 Z"/>
+                    </g>
+                    <!-- Источник воды -->
+                    <ellipse cx="185" cy="196" rx="115" ry="20" fill="#63969c" stroke="#2d5257" stroke-width="1.5"/>
+                    <!-- Мура с золотыми волосами и гребнем -->
+                    <g stroke="#2a1d15" stroke-width="1.8">
+                        <!-- Золотые волосы -->
+                        <path d="M168 78 C142 95, 136 148, 148 182 L212 182 C222 145, 214 95, 192 78 Z" fill="#e6b437"/>
+                        <path d="M164 115 L196 115 L204 185 L156 185 Z" fill="#f7f1e3"/>
+                        <circle cx="180" cy="86" r="14" fill="#f5d5b5"/>
+                        <!-- Золотой гребень в руке -->
+                        <rect x="206" y="96" width="18" height="10" rx="2" fill="#ffd147"/>
+                        <line x1="209" y1="106" x2="209" y2="113"/><line x1="214" y1="106" x2="214" y2="113"/><line x1="219" y1="106" x2="219" y2="113"/>
+                    </g>
+                    <!-- Мешочек с золотом -->
+                    <path d="M245 178 C240 162, 268 162, 263 178 Z" fill="#9c6b3b" stroke="#2a1d15" stroke-width="1.5"/>
+                    <circle cx="242" cy="184" r="3" fill="#ffd147"/><circle cx="252" cy="186" r="3" fill="#ffd147"/>
+                </svg>`,
+
+            'xacias': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#dfeadc"/>
+                    <!-- Речные волны -->
+                    <path d="M0 135 Q80 120 160 135 T320 135 L320 230 L0 230 Z" fill="#4f8a83"/>
+                    <path d="M0 162 Q80 148 160 162 T320 162 L320 230 L0 230 Z" fill="#3a6e68"/>
+                    <!-- Камыши -->
+                    <path d="M36 185 Q32 115 44 75 M46 185 Q52 125 40 85" fill="none" stroke="#2f5732" stroke-width="2.5"/>
+                    <path d="M282 185 Q288 115 274 75" fill="none" stroke="#2f5732" stroke-width="2.5"/>
+                    <!-- Шасия (речная дева-рыба) -->
+                    <g stroke="#1d3633" stroke-width="1.8">
+                        <path d="M148 125 C145 158, 175 178, 212 172 C226 170, 238 182, 248 166 C235 162, 238 150, 246 144 C228 148, 212 155, 174 125 Z" fill="#63b09c"/>
+                        <path d="M150 92 L172 92 L174 126 L148 126 Z" fill="#f2cfa9"/>
+                        <circle cx="161" cy="76" r="13" fill="#f2cfa9"/>
+                        <path d="M148 72 C140 94, 136 122, 146 138 M174 72 C182 94, 184 118, 175 134" fill="none" stroke="#3b2618" stroke-width="3"/>
+                    </g>
+                </svg>`,
+
+            'maruxaina': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#dce3e8"/>
+                    <!-- Скалы Ос-Фаральонс -->
+                    <polygon points="35,180 78,68 118,180" fill="#69635e" stroke="#2a1d15" stroke-width="2"/>
+                    <polygon points="88,180 128,95 165,180" fill="#544f4b" stroke="#2a1d15" stroke-width="2"/>
+                    <!-- Морские волны -->
+                    <path d="M0 168 Q40 152 80 168 T160 168 T240 168 T320 168 L320 230 L0 230 Z" fill="#2d5d7b"/>
+                    <!-- Марушайна на скале -->
+                    <g stroke="#2a1d15" stroke-width="1.8">
+                        <path d="M114 96 L138 96 L144 142 L108 142 Z" fill="#7a2c2c"/>
+                        <circle cx="126" cy="82" r="11" fill="#f2d2b1"/>
+                        <path d="M112 78 C95 72, 85 88, 98 96" fill="none" stroke="#e8e4dc" stroke-width="3"/>
+                    </g>
+                    <!-- Рыбацкая лодка -->
+                    <path d="M205 164 L275 164 L262 182 L218 182 Z" fill="#7a4922" stroke="#2a1d15" stroke-width="2"/>
+                    <line x1="240" y1="164" x2="240" y2="122" stroke="#2a1d15" stroke-width="2"/>
+                    <polygon points="240,124 268,154 240,154" fill="#f7efe0" stroke="#2a1d15" stroke-width="1.5"/>
+                </svg>`,
+
+            'lavandeiras': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#262c38"/>
+                    <!-- Полная луна и отражение -->
+                    <circle cx="250" cy="48" r="24" fill="#f5ecd5"/>
+                    <path d="M0 152 L320 152 L320 230 L0 230 Z" fill="#1d3547"/>
+                    <ellipse cx="250" cy="182" rx="22" ry="6" fill="#f5ecd5" opacity="0.35"/>
+                    <!-- Ночные прачки у реки -->
+                    <g stroke="#141821" stroke-width="1.8">
+                        <!-- Прачка 1 -->
+                        <path d="M72 162 L92 108 L114 108 L126 162 Z" fill="#4a5366"/>
+                        <circle cx="102" cy="96" r="10" fill="#d9d5ce"/>
+                        <!-- Прачка 2 -->
+                        <path d="M168 162 L182 112 L204 112 L218 162 Z" fill="#4a5366"/>
+                        <circle cx="192" cy="100" r="10" fill="#d9d5ce"/>
+                        <!-- Белье с багровыми пятнами -->
+                        <path d="M112 136 Q148 156 184 136 L180 154 Q148 170 116 154 Z" fill="#edeae4"/>
+                        <circle cx="142" cy="150" r="4" fill="#9e1b1b" stroke="none"/>
+                        <circle cx="158" cy="147" r="3" fill="#9e1b1b" stroke="none"/>
+                    </g>
+                </svg>`,
+
+            'lobishome': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#dcd1bc"/>
+                    <circle cx="248" cy="54" r="26" fill="#f7ebd2" stroke="#7a4922" stroke-width="1.5"/>
+                    <!-- Стволы деревьев -->
+                    <rect x="24" y="0" width="18" height="230" fill="#594330" opacity="0.55"/>
+                    <rect x="282" y="0" width="22" height="230" fill="#594330" opacity="0.55"/>
+                    <!-- Лобишоме (оборотень) -->
+                    <g stroke="#1f1610" stroke-width="2" stroke-linejoin="round">
+                        <!-- Мощный торс и разорванный плащ -->
+                        <path d="M112 212 L124 115 L196 115 L208 212 Z" fill="#473c35"/>
+                        <path d="M115 120 L95 168 L118 162 M205 120 L225 168 L202 162" fill="#6b2c22"/>
+                        <!-- Волчья голова -->
+                        <path d="M136 114 L132 76 L144 52 L152 72 L168 72 L176 52 L188 76 L184 114 Z" fill="#594e47"/>
+                        <polygon points="146,92 174,92 160,112" fill="#3b322d"/>
+                        <circle cx="149" cy="82" r="3" fill="#e8b938"/>
+                        <circle cx="171" cy="82" r="3" fill="#e8b938"/>
+                    </g>
+                </svg>`,
+
+            'urco': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#333840"/>
+                    <!-- Туман и море -->
+                    <path d="M0 165 Q160 150 320 165 L320 230 L0 230 Z" fill="#1e2933"/>
+                    <!-- Огромный черный пес Урко с рогами и цепями -->
+                    <g stroke="#0f1114" stroke-width="2" stroke-linejoin="round">
+                        <path d="M78 192 L95 125 L195 118 L225 192 L205 192 L188 152 L125 155 L105 192 Z" fill="#1b1d21"/>
+                        <!-- Голова и рога -->
+                        <circle cx="204" cy="108" r="24" fill="#1b1d21"/>
+                        <path d="M214 106 L246 112 L242 124 L212 122 Z" fill="#1b1d21"/>
+                        <!-- Рога -->
+                        <path d="M192 88 C176 62, 184 44, 202 48 C192 56, 194 72, 202 84 Z" fill="#d9cbb3"/>
+                        <path d="M208 86 C204 58, 218 42, 232 50 C220 56, 216 72, 216 86 Z" fill="#d9cbb3"/>
+                        <!-- Горящий глаз -->
+                        <circle cx="216" cy="104" r="3.5" fill="#e63929"/>
+                        <!-- Цепь на шее -->
+                        <path d="M178 116 Q188 148 175 182" fill="none" stroke="#9ea6b0" stroke-width="4" stroke-dasharray="6 4"/>
+                    </g>
+                </svg>`,
+
+            'coca': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#efe0c2"/>
+                    <!-- Крылья дракона -->
+                    <path d="M135 108 C85 52, 42 74, 52 122 C78 112, 105 118, 130 128 Z" fill="#3d6b47" stroke="#1d3322" stroke-width="2"/>
+                    <!-- Тело и хвост Коки -->
+                    <path d="M125 178 C115 125, 165 95, 195 118 C222 140, 215 185, 265 172 C245 198, 175 205, 125 178 Z" fill="#4b8256" stroke="#1d3322" stroke-width="2"/>
+                    <!-- Шея и голова дракона -->
+                    <path d="M178 122 C192 84, 224 72, 245 86 L232 98 L202 128 Z" fill="#4b8256" stroke="#1d3322" stroke-width="2"/>
+                    <!-- Язык пламени -->
+                    <path d="M245 88 L286 78 L272 90 L292 98 L244 96 Z" fill="#d94e1f"/>
+                    <!-- Юноша с мечом -->
+                    <g stroke="#2a1d15" stroke-width="2">
+                        <circle cx="72" cy="144" r="9" fill="#edd0ad"/>
+                        <path d="M62 154 L82 154 L86 196 L58 196 Z" fill="#7a2424"/>
+                        <line x1="82" y1="162" x2="124" y2="136" stroke="#8c969e" stroke-width="3"/>
+                    </g>
+                </svg>`,
+
+            'vakner': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#e3d2b0"/>
+                    <!-- Дремучий лес на пути в Финистерре -->
+                    <g fill="#4a593d" opacity="0.65">
+                        <polygon points="30,195 55,65 80,195"/>
+                        <polygon points="75,195 105,45 135,195"/>
+                        <polygon points="215,195 245,55 275,195"/>
+                        <polygon points="255,195 285,75 315,195"/>
+                    </g>
+                    <!-- Таинственный силуэт Вакнера -->
+                    <g stroke="#1c140e" stroke-width="2">
+                        <path d="M128 192 C122 135, 145 92, 175 96 C204 100, 218 142, 206 192 Z" fill="#2b211b"/>
+                        <path d="M152 96 L142 66 L158 84 L176 84 L192 66 L182 96 Z" fill="#2b211b"/>
+                        <circle cx="158" cy="108" r="3" fill="#f2b830"/>
+                        <circle cx="176" cy="108" r="3" fill="#f2b830"/>
+                    </g>
+                    <!-- Паломник с посохом -->
+                    <g stroke="#2a1d15" stroke-width="1.8">
+                        <circle cx="74" cy="152" r="8" fill="#edd0ad"/>
+                        <path d="M64 160 L84 160 L88 202 L60 202 Z" fill="#6b4c35"/>
+                        <line x1="92" y1="138" x2="92" y2="204" stroke="#4a311d" stroke-width="2.5"/>
+                    </g>
+                </svg>`,
+
+            'pepa-a-loba': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#eddcb9"/>
+                    <!-- Горный перевал -->
+                    <path d="M0 175 L110 115 L220 165 L320 110 L320 230 L0 230 Z" fill="#9c7e54" opacity="0.45"/>
+                    <!-- Пепа-Волчица -->
+                    <g stroke="#2a1d15" stroke-width="2" stroke-linejoin="round">
+                        <path d="M105 212 L118 122 L156 122 L168 212 Z" fill="#5c2323"/>
+                        <circle cx="137" cy="102" r="14" fill="#f0cfa8"/>
+                        <!-- Широкополая шляпа -->
+                        <ellipse cx="137" cy="90" rx="28" ry="5" fill="#2b1d14"/>
+                        <path d="M122 90 L126 70 L148 70 L152 90 Z" fill="#3b281c"/>
+                        <!-- Ружье за плечом -->
+                        <line x1="112" y1="158" x2="165" y2="85" stroke="#4a311d" stroke-width="3.5"/>
+                    </g>
+                    <!-- Верный волк рядом -->
+                    <g stroke="#2a1d15" stroke-width="1.8" stroke-linejoin="round">
+                        <path d="M182 210 L190 162 L236 162 L246 210 L234 210 L228 184 L200 184 L194 210 Z" fill="#6e665f"/>
+                        <polygon points="184,162 192,136 208,144 204,164" fill="#6e665f"/>
+                        <polygon points="190,138 193,126 198,138" fill="#6e665f"/>
+                    </g>
+                </svg>`,
+
+            'raina-lupa': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#f0e1c2"/>
+                    <!-- Крепость Кастро Лупарио -->
+                    <g fill="#9c8a72" stroke="#2a1d15" stroke-width="1.8">
+                        <rect x="205" y="95" width="85" height="95"/>
+                        <polygon points="205,95 215,82 225,95 235,82 245,95 255,82 265,95 275,82 290,95"/>
+                    </g>
+                    <!-- Королева Лупа -->
+                    <g stroke="#2a1d15" stroke-width="2" stroke-linejoin="round">
+                        <path d="M88 212 L104 114 L144 114 L160 212 Z" fill="#7a1c1c"/>
+                        <path d="M114 114 L124 212 L134 114 Z" fill="#d9a83b"/>
+                        <circle cx="124" cy="94" r="14" fill="#f5d5b5"/>
+                        <!-- Золотая корона -->
+                        <polygon points="110,82 114,68 120,78 124,65 128,78 134,68 138,82" fill="#f5c236"/>
+                    </g>
+                </svg>`,
+
+            'rei-cintolo': `
+                <svg viewBox="0 0 320 230" class="w-full h-full">
+                    <rect width="320" height="230" fill="#2c242b"/>
+                    <!-- Свод пещеры и сталактиты -->
+                    <path d="M0 0 L320 0 L320 95 L292 42 L268 78 L235 32 L195 68 L160 25 L122 72 L85 35 L48 82 L22 45 L0 95 Z" fill="#52464f" stroke="#171216" stroke-width="2"/>
+                    <!-- Подземный замок -->
+                    <g fill="#b89858" stroke="#2a1d15" stroke-width="1.5">
+                        <rect x="115" y="128" width="90" height="72"/>
+                        <polygon points="112,128 130,98 148,128"/>
+                        <polygon points="172,128 190,98 208,128"/>
+                        <polygon points="142,118 160,84 178,118"/>
+                    </g>
+                    <!-- Принцесса Сила -->
+                    <g stroke="#2a1d15" stroke-width="1.6">
+                        <path d="M64 205 L74 152 L92 152 L102 205 Z" fill="#4f829c"/>
+                        <circle cx="83" cy="140" r="9" fill="#f5d5b5"/>
+                        <polygon points="76,132 83,122 90,132" fill="#f5c236"/>
+                    </g>
+                </svg>`
+        };
+
+        /**
+         * СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+         */
+        let currentSpread = 0; // 0 = Оглавление, 1..18 = Персонажи
+        let flipDirection = 'next';
+
+        // DOM элементы
+        const coverView = document.getElementById('coverView');
+        const bookView = document.getElementById('bookView');
+        const spreadContainer = document.getElementById('spreadContainer');
+        const leftPage = document.getElementById('leftPage');
+        const rightPage = document.getElementById('rightPage');
+        const sectionRibbons = document.getElementById('sectionRibbons');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const topPageIndicator = document.getElementById('topPageIndicator');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const topPrevBtn = document.getElementById('topPrevBtn');
+        const topNextBtn = document.getElementById('topNextBtn');
+
+        /**
+         * Инициализация закладок-лент по разделам
+         */
+        function renderRibbons() {
+            if (!sectionRibbons) return;
+            const activeSectionIdx = currentSpread > 0 ? CHARACTERS[currentSpread - 1].sectionIndex : -1;
+            sectionRibbons.innerHTML = SECTIONS.map((sec, idx) => {
+                const firstCharIdx = CHARACTERS.findIndex(c => c.sectionIndex === idx) + 1;
+                const isActive = idx === activeSectionIdx;
+                return `
+                    <button type="button" onclick="goToSpread(${firstCharIdx})"
+                        class="ribbon-tab px-2.5 sm:px-3.5 pt-1.5 pb-2.5 text-[11px] sm:text-xs font-serif-title font-semibold text-amber-100 whitespace-nowrap cursor-pointer ${isActive ? 'active ring-1 ring-amber-300' : 'opacity-85'}"
+                        style="background-color: ${sec.color};">
+                        ${sec.short}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Безопасное чтение и запись заметок в localStorage
+         */
+        const memoryNotesFallback = {};
+
+        function getNote(charId) {
+            try {
+                const val = localStorage.getItem(`galicia_grimoire_note_${charId}`);
+                return val !== null ? val : (memoryNotesFallback[charId] || '');
+            } catch (e) {
+                return memoryNotesFallback[charId] || '';
+            }
+        }
+
+        function saveNote(charId, text) {
+            memoryNotesFallback[charId] = text;
+            try {
+                localStorage.setItem(`galicia_grimoire_note_${charId}`, text);
+                return 'browser';
+            } catch (e) {
+                return 'session';
+            }
+        }
+
+        /**
+         * Отрисовка Оглавления (Разворот 0)
+         */
+        function renderTableOfContents() {
+            const leftSections = SECTIONS.slice(0, 2);
+            const rightSections = SECTIONS.slice(2);
+
+            const renderSectionBlock = (sec) => {
+                const secIdx = SECTIONS.findIndex(s => s.id === sec.id);
+                const chars = CHARACTERS
+                    .map((c, i) => ({ ...c, spreadIndex: i + 1 }))
+                    .filter(c => c.sectionIndex === secIdx);
+
+                return `
+                    <div class="mb-4">
+                        <h3 class="font-serif-title font-bold text-sm sm:text-base text-amber-50 px-2.5 py-1 rounded mb-2 shadow-sm" style="background-color: ${sec.color}">
+                            ${sec.title}
+                        </h3>
+                        <ul class="space-y-1 pl-1">
+                            ${chars.map(c => {
+                                const hasNote = getNote(c.id).trim().length > 0;
+                                return `
+                                    <li>
+                                        <button type="button" onclick="goToSpread(${c.spreadIndex})" class="w-full text-left px-2 py-1 rounded hover:bg-[#8c6842]/20 transition flex items-baseline justify-between gap-2 group cursor-pointer">
+                                            <span class="text-xs sm:text-sm text-[#2a1d15] group-hover:text-[#7a1c1c] font-medium">
+                                                <strong class="font-serif-title text-[#7a1c1c]">${c.numInSection}.</strong>
+                                                <span class="font-semibold">${c.galician}</span>
+                                                <span class="text-[#5c4330] italic">— ${c.russian}</span>
+                                            </span>
+                                            <span class="text-[11px] font-serif-title text-[#7a4922] shrink-0 flex items-center gap-1">
+                                                ${hasNote ? '<span title="Есть заметка">✒️</span>' : ''}
+                                                <span>стр. ${c.spreadIndex * 2 - 1}</span>
+                                            </span>
+                                        </button>
+                                    </li>
+                                `;
+                            }).join('')}
+                        </ul>
+                    </div>
+                `;
+            };
+
+            leftPage.innerHTML = `
+                <div>
+                    <div class="text-center border-b border-[#8c6842]/40 pb-3 mb-4">
+                        <div class="text-[11px] uppercase tracking-[0.25em] text-[#7a4922] font-serif-title">Книга преданий</div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#7a1c1c] mt-1">Оглавление</h2>
+                        <p class="font-serif-title italic text-sm text-[#4a3525] mt-1">Выберите раздел или персонажа для чтения</p>
+                    </div>
+                    ${leftSections.map(renderSectionBlock).join('')}
+                </div>
+                <div class="pt-2 border-t border-[#8c6842]/30 flex justify-between items-center text-xs text-[#6e5239] font-serif-title">
+                    <span>Галисия • Фольклор</span>
+                    <span>Стр. I</span>
+                </div>
+            `;
+
+            rightPage.innerHTML = `
+                <div>
+                    ${rightSections.map(renderSectionBlock).join('')}
+                </div>
+                <div class="pt-2 border-t border-[#8c6842]/30 flex justify-between items-center text-xs text-[#6e5239] font-serif-title">
+                    <span>Всего сказаний: ${CHARACTERS.length}</span>
+                    <span>Стр. II</span>
+                </div>
+            `;
+        }
+
+        /**
+         * Отрисовка разворота персонажа (Развороты 1..18)
+         */
+        function renderCharacterSpread(index) {
+            const char = CHARACTERS[index - 1];
+            const section = SECTIONS[char.sectionIndex];
+            const savedNote = getNote(char.id);
+
+            const artContent = SVG_ARTWORKS[char.id] || '';
+
+            // ЛЕВАЯ СТРАНИЦА: Раздел, заголовок персонажа, гравюра и поле заметок
+            leftPage.innerHTML = `
+                <div class="flex flex-col gap-3">
+                    <!-- Шапка раздела -->
+                    <div class="flex items-center justify-between gap-2 border-b border-[#8c6842]/35 pb-2">
+                        <span class="text-[11px] sm:text-xs font-serif-title font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded text-amber-50" style="background-color: ${section.color}">
+                            ${section.title}
+                        </span>
+                        <span class="text-xs font-serif-title text-[#6e5239] shrink-0">№ ${char.numInSection}</span>
+                    </div>
+
+                    <!-- Название персонажа -->
+                    <div class="text-center my-1">
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-[#7a1c1c] tracking-wide">
+                            ${char.numInSection}. ${char.galician}
+                        </h2>
+                        <p class="font-serif-title text-lg sm:text-xl italic font-semibold text-[#2a1d15]">
+                            — ${char.russian} —
+                        </p>
+                    </div>
+
+                    <!-- Рамка с гравюрой -->
+                    <div class="engraving-frame w-full aspect-[320/230] max-h-[250px] mx-auto rounded overflow-hidden" id="artBox-${char.id}">
+                        ${artContent}
+                    </div>
+
+                    <!-- Поле для заметок читателя -->
+                    <div class="mt-2 bg-[#e6d5b8]/65 p-3 rounded border border-[#8c6842]/40">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <label for="noteInput-${char.id}" class="text-xs font-serif-title font-semibold text-[#5c2c16] flex items-center gap-1">
+                                <span>✒️ Заметки на полях</span>
+                            </label>
+                            <span id="noteSavedBadge-${char.id}" class="text-[11px] font-serif-title font-semibold text-[#1b4d3e] bg-[#dfeadc] px-2 py-0.5 rounded border border-[#1b4d3e]/30 transition-opacity duration-300 ${savedNote.trim() ? 'opacity-100' : 'opacity-0'}">
+                                Сохранено в браузере ✓
+                            </span>
+                        </div>
+                        <textarea id="noteInput-${char.id}" rows="2" placeholder="Запишите здесь свои мысли или подсказки к заданию адвента..." class="w-full bg-[#f9f3e6]/90 text-[#2a1d15] placeholder-[#8c6d46]/70 text-xs sm:text-sm p-2 rounded border border-[#8c6842]/30 focus:outline-none focus:border-[#7a1c1c] resize-none font-serif">${savedNote}</textarea>
+                    </div>
+                </div>
+
+                <div class="pt-2 mt-2 border-t border-[#8c6842]/30 flex justify-between items-center text-xs text-[#6e5239] font-serif-title">
+                    <button type="button" onclick="goToSpread(0)" class="hover:text-[#7a1c1c] underline cursor-pointer">← К оглавлению</button>
+                    <span>Стр. ${index * 2 - 1}</span>
+                </div>
+            `;
+
+            // ПРАВАЯ СТРАНИЦА: Полный текст легенды без сокращений
+            rightPage.innerHTML = `
+                <div class="flex flex-col justify-between h-full">
+                    <div>
+                        <div class="celtic-divider text-xs font-serif-title uppercase tracking-widest mb-4">
+                            <span>✦ Предание Галисии ✦</span>
+                        </div>
+                        <div class="space-y-3.5 text-sm sm:text-base leading-relaxed text-[#2a1d15] text-justify">
+                            ${char.paragraphs.map((p, pIdx) => {
+                                const isHighlight = p.startsWith('Важно:') || p.startsWith('Знаменитая поговорка:');
+                                if (isHighlight) {
+                                    return `<p class="bg-[#e6d5b8]/75 border-l-4 border-[#7a1c1c] pl-3 pr-2 py-2 rounded-r italic text-[#3b2216]">${p}</p>`;
+                                }
+                                return `<p class="${pIdx === 0 ? 'drop-cap' : ''}">${p}</p>`;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex flex-col items-center opacity-75">
+                        <svg class="w-10 h-10 text-[#7a4922]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="32" cy="32" r="24" stroke-dasharray="3 2"/>
+                            <path d="M32 32 C32 20, 42 14, 46 22 C50 28, 42 33, 37 28"/>
+                            <path d="M32 32 C42 38, 42 50, 33 50 C26 50, 26 40, 33 38"/>
+                            <path d="M32 32 C22 38, 12 32, 16 24 C20 18, 29 22, 27 29"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="pt-2 mt-4 border-t border-[#8c6842]/30 flex justify-between items-center text-xs text-[#6e5239] font-serif-title">
+                    <span>Персонаж ${index} из ${CHARACTERS.length}</span>
+                    <span>Стр. ${index * 2}</span>
+                </div>
+            `;
+
+            // Привязка слушателей заметок
+            const noteInput = document.getElementById(`noteInput-${char.id}`);
+            const noteSavedBadge = document.getElementById(`noteSavedBadge-${char.id}`);
+            if (noteInput) {
+                noteInput.addEventListener('input', (e) => {
+                    const saveMode = saveNote(char.id, e.target.value);
+                    noteSavedBadge.textContent = 'Сохраняется...';
+                    noteSavedBadge.classList.remove('opacity-0');
+                    clearTimeout(noteInput._badgeTimer);
+                    noteInput._badgeTimer = setTimeout(() => {
+                        noteSavedBadge.textContent = saveMode === 'browser' ? 'Сохранено в браузере ✓' : 'Сохранено в сессии ✓';
+                        if (!e.target.value.trim()) {
+                            setTimeout(() => {
+                                if (!noteInput.value.trim()) {
+                                    noteSavedBadge.classList.add('opacity-0');
+                                }
+                            }, 1200);
+                        }
+                    }, 300);
+                });
+            }
+        }
+
+        /**
+         * Переход к нужному развороту с анимацией перелистывания
+         */
+        function goToSpread(targetIndex) {
+            if (targetIndex < 0 || targetIndex > CHARACTERS.length) return;
+            flipDirection = targetIndex >= currentSpread ? 'next' : 'prev';
+            currentSpread = targetIndex;
+
+            // Перезапуск CSS-анимации перелистывания
+            spreadContainer.classList.remove('animate-flip-next', 'animate-flip-prev');
+            void spreadContainer.offsetWidth;
+            spreadContainer.classList.add(flipDirection === 'next' ? 'animate-flip-next' : 'animate-flip-prev');
+
+            if (currentSpread === 0) {
+                renderTableOfContents();
+                pageIndicator.textContent = 'Оглавление';
+                topPageIndicator.textContent = 'Оглавление';
+            } else {
+                renderCharacterSpread(currentSpread);
+                const char = CHARACTERS[currentSpread - 1];
+                pageIndicator.textContent = `${currentSpread} / ${CHARACTERS.length} • ${char.galician}`;
+                topPageIndicator.textContent = `${currentSpread} / ${CHARACTERS.length}`;
+            }
+
+            const isFirst = currentSpread === 0;
+            const isLast = currentSpread === CHARACTERS.length;
+            prevBtn.disabled = isFirst;
+            nextBtn.disabled = isLast;
+            topPrevBtn.disabled = isFirst;
+            topNextBtn.disabled = isLast;
+            renderRibbons();
+
+            // Прокрутка к началу разворота на всех устройствах
+            leftPage.scrollTop = 0;
+            rightPage.scrollTop = 0;
+            bookView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        /**
+         * Открытие / закрытие книги
+         */
+        function openGrimoire() {
+            if (coverView) coverView.classList.add('hidden');
+            if (bookView) {
+                bookView.classList.remove('hidden');
+                bookView.classList.add('flex');
+            }
+            goToSpread(0);
+        }
+
+        function closeGrimoire() {
+            if (bookView) {
+                bookView.classList.add('hidden');
+                bookView.classList.remove('flex');
+            }
+            if (coverView) coverView.classList.remove('hidden');
+        }
+
+        function initGrimoire() {
+            const openBtn = document.getElementById('openGrimoireBtn');
+            const toCoverBtn = document.getElementById('toCoverBtn');
+            const toTocBtn = document.getElementById('toTocBtn');
+            const topTocBtn = document.getElementById('topTocBtn');
+
+            if (openBtn) openBtn.addEventListener('click', (e) => { e.stopPropagation(); openGrimoire(); });
+            if (toCoverBtn) toCoverBtn.addEventListener('click', closeGrimoire);
+            if (toTocBtn) toTocBtn.addEventListener('click', () => goToSpread(0));
+            if (topTocBtn) topTocBtn.addEventListener('click', () => goToSpread(0));
+            if (prevBtn) prevBtn.addEventListener('click', () => goToSpread(currentSpread - 1));
+            if (nextBtn) nextBtn.addEventListener('click', () => goToSpread(currentSpread + 1));
+            if (topPrevBtn) topPrevBtn.addEventListener('click', () => goToSpread(currentSpread - 1));
+            if (topNextBtn) topNextBtn.addEventListener('click', () => goToSpread(currentSpread + 1));
+
+            // Поддержка свайпов влево/вправо на сенсорных экранах
+            let touchStartX = 0;
+            let touchStartY = 0;
+            if (spreadContainer) {
+                spreadContainer.addEventListener('touchstart', (e) => {
+                    if (e.target && e.target.tagName === 'TEXTAREA') return;
+                    touchStartX = e.changedTouches[0].screenX;
+                    touchStartY = e.changedTouches[0].screenY;
+                }, { passive: true });
+
+                spreadContainer.addEventListener('touchend', (e) => {
+                    if (e.target && e.target.tagName === 'TEXTAREA') return;
+                    const deltaX = e.changedTouches[0].screenX - touchStartX;
+                    const deltaY = e.changedTouches[0].screenY - touchStartY;
+                    if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+                        if (deltaX < 0) {
+                            goToSpread(currentSpread + 1);
+                        } else {
+                            goToSpread(currentSpread - 1);
+                        }
+                    }
+                }, { passive: true });
+            }
+
+            // Навигация с клавиатуры
+            document.addEventListener('keydown', (e) => {
+                if (bookView && bookView.classList.contains('hidden')) return;
+                if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
+                if (e.key === 'ArrowRight') goToSpread(currentSpread + 1);
+                if (e.key === 'ArrowLeft') goToSpread(currentSpread - 1);
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initGrimoire);
+        } else {
+            initGrimoire();
+        }
+    </script>
+</body>
+</html>
